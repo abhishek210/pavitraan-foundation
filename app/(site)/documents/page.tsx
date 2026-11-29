@@ -10,14 +10,14 @@ export default async function DocumentsPage() {
   return (
     <>
       <PageHeader eyebrow="Documents" title="Certificates & reports" intro="Registration certificates, approvals and reports, published for transparency." />
-      <Container className="py-14">
+      <Container className="py-12 sm:py-16">
         {docs.length === 0 ? (
           <Empty>Documents will be published here soon.</Empty>
         ) : (
           <ul className="grid gap-4 md:grid-cols-2">
             {docs.map((d) => (
               <li key={d.id}>
-                <a href={d.file_url} target="_blank" rel="noopener noreferrer" className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-brand/10 hover:ring-brand/30">
+                <a href={d.file_url} target="_blank" rel="noopener noreferrer" className="flex gap-4 card lift p-5">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-light text-brand">
                     <FileText className="h-6 w-6" aria-hidden />
                   </span>

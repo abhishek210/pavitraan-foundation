@@ -48,9 +48,9 @@ export default function Footer({ st }: { st: Settings }) {
   const socials = (Object.keys(socialIcons) as (keyof typeof socialIcons)[]).filter((k) => st[k]);
 
   return (
-    <footer className="bg-brand-dark text-white/80">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div>
+    <footer className="relative overflow-hidden bg-brand-deep text-white/80 glow-dark">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 pb-10 pt-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="col-span-2 md:col-span-1">
           <Link href="/" className="flex items-center gap-2 text-lg font-bold text-white">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-accent">
               <HeartHandshake className="h-5 w-5" aria-hidden />
@@ -100,7 +100,7 @@ export default function Footer({ st }: { st: Settings }) {
           </ul>
         </nav>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">Office</p>
           <address className="space-y-1.5 text-sm not-italic">
             <p>{st.address}</p>
@@ -120,7 +120,7 @@ export default function Footer({ st }: { st: Settings }) {
           )}
         </div>
       </div>
-      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t border-white/10 px-5 py-6 text-sm text-white/60 sm:px-8">
+      <div className="relative mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t border-white/10 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 text-sm text-white/60 sm:px-8 max-lg:pb-24">
         <span>© {year} {st.org_name}. All rights reserved.</span>
         <Link href="/login" className="hover:text-accent">Member login</Link>
       </div>

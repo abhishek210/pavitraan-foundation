@@ -22,7 +22,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
   return (
     <Container className="max-w-lg py-16">
       {!m ? (
-        <div className="rounded-3xl bg-white p-8 text-center ring-1 ring-red-200">
+        <div className="card p-8 text-center ring-1 ring-red-200">
           <XCircle className="mx-auto h-14 w-14 text-red-700" aria-hidden />
           <h1 className="mt-4 text-2xl font-bold text-red-800">Not found</h1>
           <p className="mt-2 text-muted">No member with code <strong>{code}</strong> is on our records.</p>

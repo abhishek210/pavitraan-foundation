@@ -1,5 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MobileDonateBar from "@/components/MobileDonateBar";
+import { whatsappLink } from "@/data/site";
 import { getSettings } from "@/lib/data";
 import { currentProfile, homeFor } from "@/lib/auth";
 
@@ -15,6 +17,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Navbar orgName={st.org_name} signedInHref={me ? homeFor(me.role) : null} />
       <main id="main">{children}</main>
       <Footer st={st} />
+      <MobileDonateBar whatsappHref={whatsappLink(st.whatsapp, `Namaste ${st.org_name}!`)} />
     </>
   );
 }

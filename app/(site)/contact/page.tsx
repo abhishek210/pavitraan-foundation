@@ -20,7 +20,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHeader eyebrow="Contact" title="Get in touch" intro="Want to help, need help, or have a question? Reach out any way you like." />
-      <Container className="grid gap-8 py-14 md:grid-cols-2">
+      <Container className="grid gap-8 py-10 sm:py-16 md:grid-cols-2">
         <ul className="space-y-3">
           {items.map(({ icon: Icon, label, value, href, external }) => {
             const inner = (
@@ -32,7 +32,7 @@ export default async function ContactPage() {
                 </span>
               </>
             );
-            const cls = "flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-brand/10";
+            const cls = "flex items-center gap-4 card p-4";
             return (
               <li key={label}>
                 {href ? (

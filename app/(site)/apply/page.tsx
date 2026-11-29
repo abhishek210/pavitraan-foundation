@@ -19,10 +19,10 @@ export default async function ApplyPage() {
   return (
     <>
       <PageHeader eyebrow="Join us" title="Become a volunteer or member" intro="Fill in the form and our team will contact you. Once approved, you get a member code, ID card and certificate." />
-      <Container className="grid gap-10 py-14 md:grid-cols-[1fr_1.2fr]">
+      <Container className="grid gap-10 py-10 sm:py-16 md:grid-cols-[1fr_1.2fr]">
         <div className="space-y-4">
           {ways.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-brand/10">
+            <div key={title} className="flex gap-4 card p-5">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-light text-brand">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>

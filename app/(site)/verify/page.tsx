@@ -11,8 +11,8 @@ export default async function VerifyIndex({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader eyebrow="Verify" title="Verify a member" intro="Enter the member code printed on the ID card (for example PF-M-1001), or scan the QR code on the card." />
-      <Container className="max-w-lg py-14">
-        <form className="rounded-3xl bg-white p-6 ring-1 ring-brand/10">
+      <Container className="max-w-lg py-10 sm:py-16">
+        <form className="card p-6">
           <label className="block">
             <span className="text-sm font-semibold">Member code</span>
             <input name="code" required placeholder="PF-M-1001" className={inputCls} />

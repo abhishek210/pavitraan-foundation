@@ -16,7 +16,7 @@ export default async function CampaignPage({ params }: { params: Promise<{ slug:
       <Container className="grid items-start gap-10 py-12 lg:grid-cols-[1.3fr_1fr]">
         <article>
           {c.image_url && <Img src={c.image_url} alt="" className="mb-6 w-full rounded-3xl" />}
-          <div className="mb-6 rounded-2xl bg-white p-5 ring-1 ring-brand/10">
+          <div className="mb-6 card p-5">
             <Progress raised={c.raised ?? 0} goal={c.goal ? Number(c.goal) : null} />
           </div>
           <div className="space-y-4 text-lg leading-relaxed text-ink/85">{paragraphs(c.story).map((p, i) => <p key={i}>{p}</p>)}</div>

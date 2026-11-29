@@ -11,7 +11,7 @@ export default async function GalleryPage() {
   return (
     <>
       <PageHeader eyebrow="Gallery" title="Moments from the field" />
-      <Container className="py-14">
+      <Container className="py-12 sm:py-16">
         {items.length === 0 ? (
           <Empty>Photos and videos from our work will appear here soon.</Empty>
         ) : (
@@ -19,7 +19,7 @@ export default async function GalleryPage() {
             {items.map((g) => {
               const yt = g.kind === "video" ? youtubeId(g.youtube_url) : null;
               return (
-                <li key={g.id} className="overflow-hidden rounded-3xl bg-white ring-1 ring-brand/10">
+                <li key={g.id} className="card lift overflow-hidden">
                   {yt ? (
                     <iframe
                       src={`https://www.youtube-nocookie.com/embed/${yt}`}

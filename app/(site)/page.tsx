@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { CheckCircle2, HandHeart, Heart, Newspaper, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, HandHeart, Heart, Newspaper, Quote, Users } from "lucide-react";
 import Hero from "@/components/Hero";
 import WorkCards from "@/components/Work";
-import { CampaignCard, Container, EventRow, H2, MemberCard, MoreLink, NewsCard } from "@/components/site";
+import { CampaignCard, Container, EventRow, H2, MemberCard, MoreLink, NewsCard, Section } from "@/components/site";
 import { site } from "@/data/site";
 import {
   getCampaigns, getNews, getPartners, getPublicMembers, getPublicStats, getPublicSupporters, getSettings, getStories,
@@ -11,10 +11,10 @@ import {
 import { inr, paragraphs } from "@/lib/format";
 
 const quick = [
-  { href: "/apply", label: "Become a volunteer", icon: Users },
-  { href: "/donate", label: "Donate", icon: Heart },
-  { href: "/events", label: "Upcoming events", icon: Newspaper },
-  { href: "/team", label: "Our team", icon: HandHeart },
+  { href: "/apply", label: "Volunteer", sub: "Give your time", icon: Users },
+  { href: "/donate", label: "Donate", sub: "Any UPI app", icon: Heart },
+  { href: "/events", label: "Events", sub: "What's coming up", icon: Newspaper },
+  { href: "/team", label: "Our team", sub: "Who we are", icon: HandHeart },
 ];
 
 export default async function Home() {
@@ -30,15 +30,19 @@ export default async function Home() {
     <>
       <Hero />
 
-      <Container className="-mt-6 pb-4 md:-mt-10">
+      {/* Quick actions */}
+      <Container className="relative z-10 -mt-4 sm:-mt-8">
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {quick.map(({ href, label, icon: Icon }) => (
+          {quick.map(({ href, label, sub, icon: Icon }) => (
             <li key={href}>
-              <Link href={href} className="flex h-full items-center gap-3 rounded-2xl bg-white p-4 font-semibold text-brand ring-1 ring-brand/10 transition hover:ring-brand/30">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-light">
+              <Link href={href} className="card lift group flex h-full items-center gap-3 p-3.5 sm:p-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent-light text-brand transition group-hover:bg-accent">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
-                {label}
+                <span className="min-w-0">
+                  <span className="block font-bold leading-tight text-brand">{label}</span>
+                  <span className="block truncate text-xs text-muted">{sub}</span>
+                </span>
               </Link>
             </li>
           ))}
@@ -46,118 +50,107 @@ export default async function Home() {
       </Container>
 
       {showStats && (
-        <Container className="py-10">
-          <dl className="grid grid-cols-2 gap-4 rounded-3xl bg-brand p-6 text-white sm:grid-cols-4 sm:p-8">
+        <Container className="pt-12 sm:pt-16">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/10 text-white shadow-[0_30px_60px_-30px_rgb(15_42_31/0.6)] sm:grid-cols-4">
             {[
               [inr(stats.raised), "Received in donations"],
               [stats.gifts, "Gifts on record"],
               [stats.members, "Members & volunteers"],
               [stats.events, "Events listed"],
             ].map(([v, l]) => (
-              <div key={l as string}>
+              <div key={l as string} className="bg-brand p-5 glow-dark sm:p-7">
                 <dt className="sr-only">{l}</dt>
-                <dd className="text-2xl font-extrabold text-accent sm:text-3xl">{v}</dd>
-                <dd className="mt-1 text-sm text-white/75">{l}</dd>
+                <dd className="text-2xl font-extrabold tracking-tight text-accent sm:text-3xl">{v}</dd>
+                <dd className="mt-1 text-[13px] text-white/70">{l}</dd>
               </div>
             ))}
           </dl>
         </Container>
       )}
 
-      <section className="bg-white py-16 sm:py-20" aria-labelledby="about-h">
-        <Container className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
+      {/* About */}
+      <Section labelledBy="about-h">
+        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:gap-12">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#9a6412]">About us</p>
-            <h2 id="about-h" className="mt-1 text-3xl font-bold tracking-tight text-brand">Why we started</h2>
-            <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink/85">
+            <p className="eyebrow mb-2">About us</p>
+            <h2 id="about-h" className="text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-brand sm:text-4xl">Why we started</h2>
+            <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink/80 sm:text-lg">
               {paragraphs(st.about).slice(0, 2).map((p, i) => <p key={i}>{p}</p>)}
             </div>
-            <Link href="/about" className="mt-5 inline-block font-semibold text-brand underline underline-offset-4">Read more about us</Link>
+            <Link href="/about" className="group mt-6 inline-flex items-center gap-1.5 font-semibold text-brand">
+              Read our story
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </Link>
           </div>
-          <ul className="space-y-4 self-start rounded-3xl bg-brand-light p-6 sm:p-8">
+          <ul className="space-y-3 self-start rounded-3xl bg-brand p-6 text-white glow-dark sm:p-8">
             {site.aboutHighlights.map((h) => (
-              <li key={h} className="flex items-start gap-3 font-medium text-brand">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+              <li key={h} className="flex items-start gap-3 font-medium">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
                 {h}
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
+        </div>
+      </Section>
 
-      <section className="py-16 sm:py-20" aria-labelledby="work-h">
-        <Container>
-          <h2 id="work-h" className="mb-8 text-3xl font-bold tracking-tight text-brand">What our work covers</h2>
-          <WorkCards />
-        </Container>
-      </section>
+      {/* Work */}
+      <Section tone="white" labelledBy="work-h" className="rounded-t-[2rem] sm:rounded-t-[3rem]">
+        <H2 eyebrow="What we do" id="work-h">Three ways we show up</H2>
+        <WorkCards />
+      </Section>
 
       {campaigns.length > 0 && (
-        <section className="pb-16 sm:pb-20">
-          <Container>
-            <H2 action={<MoreLink href="/donate">All campaigns</MoreLink>}>Open campaigns</H2>
-            <ul className="grid gap-5 md:grid-cols-3">
-              {campaigns.slice(0, 3).map((c) => <CampaignCard key={c.id} c={c} />)}
-            </ul>
-          </Container>
-        </section>
+        <Section tone="white" className="!pt-0">
+          <H2 eyebrow="Give with purpose" action={<MoreLink href="/donate">All</MoreLink>}>Open campaigns</H2>
+          <ul className="swipe md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:p-0 md:m-0">
+            {campaigns.slice(0, 3).map((c) => <CampaignCard key={c.id} c={c} swipe />)}
+          </ul>
+        </Section>
       )}
 
       {(news.length > 0 || events.length > 0) && (
-        <section className="bg-white py-16 sm:py-20">
-          <Container className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+        <Section>
+          <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
             <div>
-              <H2 action={<MoreLink href="/events">All updates</MoreLink>}>Latest from the work</H2>
-              {news.length ? (
-                <ul className="space-y-4">{news.map((n) => <NewsCard key={n.id} n={n} />)}</ul>
-              ) : (
-                <p className="text-muted">Updates will appear here soon.</p>
-              )}
+              <H2 eyebrow="Updates" action={<MoreLink href="/events">All</MoreLink>}>Latest from the work</H2>
+              {news.length ? <ul className="space-y-4">{news.map((n) => <NewsCard key={n.id} n={n} />)}</ul> : <p className="text-muted">Updates will appear here soon.</p>}
             </div>
             <div>
-              <H2>Upcoming</H2>
-              {events.length ? (
-                <ul className="space-y-3">{events.map((e) => <EventRow key={e.id} e={e} />)}</ul>
-              ) : (
-                <p className="text-muted">No upcoming events right now.</p>
-              )}
+              <H2 eyebrow="Calendar">Upcoming</H2>
+              {events.length ? <ul className="space-y-3">{events.map((e) => <EventRow key={e.id} e={e} />)}</ul> : <p className="text-muted">No upcoming events right now.</p>}
             </div>
-          </Container>
-        </section>
+          </div>
+        </Section>
       )}
 
       {leaders.length > 0 && (
-        <section className="py-16 sm:py-20">
-          <Container>
-            <H2 action={<MoreLink href="/team">Full team</MoreLink>}>Management</H2>
-            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {leaders.map((m) => <MemberCard key={m.id} m={m} />)}
-            </ul>
-          </Container>
-        </section>
-      )}
-
-      {volunteers.length > 0 && (
-        <section className="pb-16 sm:pb-20">
-          <Container>
-            <H2 action={<MoreLink href="/team">Everyone</MoreLink>}>Our volunteers</H2>
-            <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              {volunteers.map((m) => <MemberCard key={m.id} m={m} />)}
-            </ul>
-          </Container>
-        </section>
+        <Section tone="sand">
+          <H2 eyebrow="Leadership" action={<MoreLink href="/team">Full team</MoreLink>}>The people behind it</H2>
+          <ul className="grid gap-3 sm:grid-cols-3 sm:gap-5">
+            {leaders.map((m) => <MemberCard key={m.id} m={m} />)}
+          </ul>
+          {volunteers.length > 0 && (
+            <>
+              <h3 className="mb-5 mt-12 text-xl font-bold text-brand">Our volunteers</h3>
+              <ul className="grid gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+                {volunteers.map((m) => <MemberCard key={m.id} m={m} />)}
+              </ul>
+            </>
+          )}
+        </Section>
       )}
 
       {(stories.length > 0 || supporters.length > 0) && (
-        <section className="bg-white py-16 sm:py-20">
-          <Container className="grid gap-10 lg:grid-cols-2">
+        <Section tone="white">
+          <div className="grid gap-12 lg:grid-cols-2">
             {stories.length > 0 && (
               <div>
-                <H2>From the field</H2>
+                <H2 eyebrow="Voices">From the field</H2>
                 <ul className="space-y-4">
                   {stories.slice(0, 3).map((s) => (
-                    <li key={s.id} className="rounded-3xl bg-cream p-6">
-                      <blockquote className="text-lg leading-relaxed text-ink">“{s.quote}”</blockquote>
+                    <li key={s.id} className="relative rounded-3xl bg-cream p-6 pl-14">
+                      <Quote className="absolute left-5 top-6 h-6 w-6 text-accent" aria-hidden />
+                      <blockquote className="text-lg leading-relaxed text-ink">{s.quote}</blockquote>
                       <p className="mt-3 text-sm font-semibold text-brand">
                         {s.person}
                         {s.context && <span className="font-normal text-muted"> · {s.context}</span>}
@@ -169,53 +162,56 @@ export default async function Home() {
             )}
             {supporters.length > 0 && (
               <div>
-                <H2>Supporters</H2>
-                <ul className="divide-y divide-brand/10 rounded-3xl bg-cream px-6">
+                <H2 eyebrow="Thank you">Supporters</H2>
+                <ul className="card divide-y divide-brand/10 px-6">
                   {supporters.map((s, i) => (
-                    <li key={i} className="flex items-center justify-between py-3">
-                      <span>
-                        <span className="font-semibold text-ink">{s.name}</span>
+                    <li key={i} className="flex items-center justify-between gap-3 py-3.5">
+                      <span className="min-w-0">
+                        <span className="block truncate font-semibold text-ink">{s.name}</span>
                         {s.city && <span className="block text-sm text-muted">{s.city}</span>}
                       </span>
-                      <span className="font-semibold text-brand">{inr(s.amount)}</span>
+                      <span className="font-bold text-brand">{inr(s.amount)}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
-          </Container>
-        </section>
+          </div>
+        </Section>
       )}
 
       {partners.length > 0 && (
-        <section className="py-14">
-          <Container>
-            <H2>Partners</H2>
-            <ul className="flex flex-wrap gap-3">
-              {partners.map((p) => (
-                <li key={p.id} className="rounded-full bg-white px-5 py-2.5 font-semibold text-brand ring-1 ring-brand/10">
-                  {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{p.name}</a> : p.name}
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
+        <Section className="!py-12">
+          <p className="eyebrow mb-4 text-center">Working alongside</p>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {partners.map((p) => (
+              <li key={p.id} className="rounded-full border border-brand/10 bg-white px-5 py-2.5 font-semibold text-brand">
+                {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{p.name}</a> : p.name}
+              </li>
+            ))}
+          </ul>
+        </Section>
       )}
 
-      <section className="py-16">
-        <Container>
-          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand p-8 text-white sm:p-12 md:flex-row md:items-center">
+      {/* Closing call to action */}
+      <Container className="py-14 sm:py-20">
+        <div className="relative overflow-hidden rounded-[2rem] bg-brand p-7 text-white glow-dark sm:p-12">
+          <svg aria-hidden className="absolute -bottom-20 -right-16 h-64 w-64 text-white/[0.06]" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="98" stroke="currentColor" strokeWidth="2" />
+            <circle cx="100" cy="100" r="64" stroke="currentColor" strokeWidth="2" />
+          </svg>
+          <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 className="text-2xl font-bold sm:text-3xl">Every rupee reaches someone in need.</h2>
-              <p className="mt-2 max-w-xl text-white/80">Donate in seconds with any UPI app — or give your time as a volunteer.</p>
+              <h2 className="text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-4xl">Every rupee reaches someone in need.</h2>
+              <p className="mt-3 max-w-xl text-white/75">Donate in seconds with any UPI app — or give your time as a volunteer.</p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/donate" className="rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark hover:bg-[#dc962c]">Donate now</Link>
-              <Link href="/apply" className="rounded-full border-2 border-white/70 px-6 py-3 font-semibold text-white hover:bg-white hover:text-brand">Volunteer</Link>
+            <div className="grid grid-cols-2 gap-3 sm:flex">
+              <Link href="/donate" className="rounded-full bg-accent px-6 py-3.5 text-center font-bold text-brand-dark shadow-[0_12px_28px_-12px_rgb(232_163_61/0.95)] hover:bg-[#dc962c]">Donate now</Link>
+              <Link href="/apply" className="rounded-full border border-white/40 px-6 py-3.5 text-center font-semibold text-white hover:bg-white hover:text-brand">Volunteer</Link>
             </div>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Container>
     </>
   );
 }

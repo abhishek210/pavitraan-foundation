@@ -24,20 +24,20 @@ export default async function AboutPage() {
   return (
     <>
       <PageHeader eyebrow="About us" title="Why we started" intro={st.short_about} />
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.5fr_1fr]">
+      <Container className="grid gap-10 py-10 sm:py-16 md:grid-cols-[1.5fr_1fr]">
         <div className="space-y-5 text-lg leading-relaxed text-ink/85">
           {paragraphs(st.about).map((p, i) => <p key={i}>{p}</p>)}
         </div>
         <div className="space-y-5 self-start">
-          <ul className="space-y-4 rounded-3xl bg-brand-light p-6">
+          <ul className="space-y-4 rounded-3xl bg-brand p-6 text-white glow-dark">
             {site.aboutHighlights.map((h) => (
-              <li key={h} className="flex items-start gap-3 font-medium text-brand">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+              <li key={h} className="flex items-start gap-3 font-medium">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
                 {h}
               </li>
             ))}
           </ul>
-          <dl className="space-y-3 rounded-3xl bg-white p-6 ring-1 ring-brand/10">
+          <dl className="space-y-3 card p-6">
             {facts.map(([k, v]) => (
               <div key={k}>
                 <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{k}</dt>
@@ -47,16 +47,16 @@ export default async function AboutPage() {
           </dl>
         </div>
       </Container>
-      <section className="bg-white py-14">
+      <section className="bg-white py-10 sm:py-16">
         <Container>
-          <h2 className="mb-8 text-3xl font-bold text-brand">What we do</h2>
+          <h2 className="mb-6 text-[1.75rem] font-extrabold tracking-tight text-brand sm:mb-8 sm:text-3xl">What we do</h2>
           <WorkCards />
         </Container>
       </section>
       {leaders.length > 0 && (
-        <Container className="py-14">
-          <h2 className="mb-8 text-3xl font-bold text-brand">Leadership</h2>
-          <ul className="grid gap-5 sm:grid-cols-3">{leaders.map((m) => <MemberCard key={m.id} m={m} />)}</ul>
+        <Container className="py-12 sm:py-16">
+          <h2 className="mb-6 text-[1.75rem] font-extrabold tracking-tight text-brand sm:mb-8 sm:text-3xl">Leadership</h2>
+          <ul className="grid gap-3 sm:grid-cols-3 sm:gap-5">{leaders.map((m) => <MemberCard key={m.id} m={m} />)}</ul>
         </Container>
       )}
     </>
