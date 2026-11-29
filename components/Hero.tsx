@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Heart, Users } from "lucide-react";
 import { site } from "@/data/site";
 import { btnPrimary, btnSecondary } from "./ui";
@@ -19,14 +20,14 @@ export default function Hero() {
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{hero.subtext}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#donate" className={btnPrimary}>
+            <Link href="/donate" className={btnPrimary}>
               <Heart className="h-5 w-5" aria-hidden />
               Donate Now
-            </a>
-            <a href="#contact" className={btnSecondary}>
+            </Link>
+            <Link href="/apply" className={btnSecondary}>
               <Users className="h-5 w-5" aria-hidden />
               Join as Volunteer
-            </a>
+            </Link>
           </div>
         </div>
 

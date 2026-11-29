@@ -1,6 +1,9 @@
+import Link from "next/link";
+import Img from "./Img";
 import { HeartHandshake } from "lucide-react";
 import type { ReactNode } from "react";
 import { site } from "@/data/site";
+import type { Settings } from "@/lib/types";
 
 /* lucide-react no longer ships brand logos, so these are simple line icons in the same style */
 const svg = (children: ReactNode) => (
@@ -33,47 +36,35 @@ const socialIcons = {
   x: { label: "X (Twitter)", icon: svg(<path d="M4 4h4.5L20 20h-4.5zM4 20l6.5-6.5M20 4l-6.5 6.5" />) },
 } as const;
 
-export default function Footer() {
-  const { footer } = site;
+const support = [
+  { label: "Donate", href: "/donate" },
+  { label: "Volunteer / Join us", href: "/apply" },
+  { label: "Documents", href: "/documents" },
+  { label: "Verify a member", href: "/verify" },
+];
+
+export default function Footer({ st }: { st: Settings }) {
   const year = new Date().getFullYear();
-  const socials = (Object.keys(socialIcons) as (keyof typeof socialIcons)[]).filter((k) => footer.social[k]);
+  const socials = (Object.keys(socialIcons) as (keyof typeof socialIcons)[]).filter((k) => st[k]);
 
   return (
     <footer className="bg-brand-dark text-white/80">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-          <div>
-            <a href="#" className="flex items-center gap-2 text-lg font-bold text-white">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-accent">
-                <HeartHandshake className="h-5 w-5" aria-hidden />
-              </span>
-              {site.name}
-            </a>
-            <p className="mt-3 text-white/70">{footer.tagline}</p>
-            <p className="mt-1 text-sm text-white/70">{footer.registration}</p>
-            <p className="mt-1 text-sm text-white/70">
-              {site.city}, {site.state}
-            </p>
-          </div>
-
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              {site.nav.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="hover:text-accent">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div>
+          <Link href="/" className="flex items-center gap-2 text-lg font-bold text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-accent">
+              <HeartHandshake className="h-5 w-5" aria-hidden />
+            </span>
+            {st.org_name}
+          </Link>
+          <p className="mt-3 text-white/70">{st.tagline}</p>
+          {st.urn_80g && <p className="mt-2 text-sm text-white/70">Registered NGO · Unique Registration No. {st.urn_80g}</p>}
           {socials.length > 0 && (
-            <ul className="flex gap-3" aria-label="Social media">
+            <ul className="mt-5 flex gap-3" aria-label="Social media">
               {socials.map((k) => (
                 <li key={k}>
                   <a
-                    href={footer.social[k]}
+                    href={st[k]}
                     aria-label={socialIcons[k].label}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -87,9 +78,51 @@ export default function Footer() {
           )}
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-sm text-white/60">
-          © {year} {site.name}. All rights reserved.
+        <nav aria-label="Footer: visit">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">Visit</p>
+          <ul className="space-y-2 text-sm">
+            {site.nav.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-accent">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Footer: support">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">Support</p>
+          <ul className="space-y-2 text-sm">
+            {support.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-accent">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">Office</p>
+          <address className="space-y-1.5 text-sm not-italic">
+            <p>{st.address}</p>
+            <p><a href={`tel:${st.phone.replace(/[^\d+]/g, "")}`} className="hover:text-accent">{st.phone}</a></p>
+            <p><a href={`mailto:${st.email}`} className="break-all hover:text-accent">{st.email}</a></p>
+          </address>
+          {st.upi_qr_url && (
+            <Link href="/donate" className="mt-4 inline-flex items-center gap-3 rounded-xl bg-white/5 p-2 pr-4 hover:bg-white/10">
+              <span className="rounded-lg bg-white p-1">
+                <Img src={st.upi_qr_url} alt="" className="h-14 w-14" />
+              </span>
+              <span className="text-sm">
+                <span className="block font-semibold text-white">Scan to donate</span>
+                <span className="text-white/60">Any UPI app</span>
+              </span>
+            </Link>
+          )}
         </div>
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t border-white/10 px-5 py-6 text-sm text-white/60 sm:px-8">
+        <span>© {year} {st.org_name}. All rights reserved.</span>
+        <Link href="/login" className="hover:text-accent">Member login</Link>
       </div>
     </footer>
   );

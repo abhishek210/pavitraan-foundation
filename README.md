@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pavitraan Foundation
 
-## Getting Started
+Website and management app for Pavitraan Foundation, Chauri Chaura, Gorakhpur.
+Next.js 15 (App Router) + Tailwind CSS + Supabase, deployed on Vercel.
 
-First, run the development server:
+## What's inside
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Public website** — Home, About, Team, Join Us (applications), Events & News, Gallery, Donate (UPI QR + campaigns), Documents, Contact, and member verification (`/verify/PF-M-1001`).
+- **Admin workspace** (`/admin`) — donations register with PDF receipts (80G details), CSV export, refunds; members with ID card / certificate / appointment letter PDFs; applications (approve + create login); campaigns, events, news, gallery, stories, partners, documents, messages, accounts, settings.
+- **Coordinator workspace** — events, news, gallery, messages; read-only donations, members and applications.
+- **Member workspace** (`/member`) — own record, ID card, certificate, letter, donations made with their email, profile and password.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Donations are made with the UPI QR code. An admin records each gift (Admin → Donations), which creates a numbered receipt.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## One-time setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a free project at [supabase.com](https://supabase.com) (region: Mumbai).
+2. Copy `.env.example` to `.env.local` and fill in:
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — Supabase → Project Settings → API
+   - `DATABASE_URL` — Supabase → **Connect** → Session pooler connection string (with your database password)
+3. Create the tables, storage and first admin:
+   ```bash
+   npm run setup -- --email you@example.com --password "ChooseAStrong1" --name "Your Name"
+   ```
+4. `npm run dev` and sign in at http://localhost:3000/login.
 
-## Learn More
+## Deploying on Vercel
 
-To learn more about Next.js, take a look at the following resources:
+In Vercel → Project → Settings → Environment Variables, add the same values as `.env.local`
+(**except** `DATABASE_URL`, which is only needed for setup), then redeploy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without the Supabase variables the public site still works using the defaults in `data/site.ts`; login is disabled.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Security notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Every table has Row Level Security on with no policies; the browser cannot read or write data directly. All data access runs on the server after a role check.
+- `SUPABASE_SERVICE_ROLE_KEY` is a secret — never put it in a `NEXT_PUBLIC_` variable or commit it.
+- Files uploaded in Admin (photos, documents) are public. Don't upload anything containing private details.
