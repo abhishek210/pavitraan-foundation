@@ -40,9 +40,12 @@ export const site = {
     subtext:
       "We stand with anyone who needs help — families struggling to get by, and the animals on our streets who cannot ask for it.",
     /** Put an image in /public (e.g. /hero.jpg) and set its path here. Leave "" to show the designed graphic. */
-    image: "",
-    imageAlt: "Pavitraan Foundation volunteers helping in Gorakhpur",
+    image: "/images/hero-food-serving.jpg",
+    imageAlt: "Volunteers serving hot food to a line of people",
   },
+
+  aboutImage: "/images/about-street-dog.jpg",
+  aboutImageAlt: "A street dog looking up hopefully",
 
   aboutHighlights: [
     "Based in Chauri Chaura, Gorakhpur",
@@ -53,17 +56,23 @@ export const site = {
   work: [
     {
       icon: "people",
+      image: "/images/work-meals.jpg",
+      imageAlt: "Volunteers in gloves packing meal boxes",
       title: "Helping People in Need",
       description: "Food, clothes and basic support for families and individuals going through hard times.",
     },
     {
       icon: "animals",
+      image: "/images/work-animals.jpg",
+      imageAlt: "A hand feeding two street dogs",
       title: "Animal Care",
       description:
         "Feeding, rescue and treatment of stray and injured animals — the bezubaan who cannot speak for themselves.",
     },
     {
       icon: "emergency",
+      image: "/images/work-relief.jpg",
+      imageAlt: "Volunteers packing relief bags under a tent",
       title: "Emergency Help",
       description: "Standing by anyone in urgent need, whenever a crisis strikes and help cannot wait.",
     },

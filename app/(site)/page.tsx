@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, HandHeart, Heart, Newspaper, Quote, Users } from "lucide-react";
 import Hero from "@/components/Hero";
@@ -82,14 +83,19 @@ export default async function Home() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
           </div>
-          <ul className="space-y-3 self-start rounded-3xl bg-brand p-6 text-white glow-dark sm:p-8">
-            {site.aboutHighlights.map((h) => (
-              <li key={h} className="flex items-start gap-3 font-medium">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
-                {h}
-              </li>
-            ))}
-          </ul>
+          <div className="relative self-start pb-16 sm:pb-20">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-30px_rgb(31_77_58/0.5)] max-md:mx-auto max-md:max-w-sm">
+              <Image src={site.aboutImage} alt={site.aboutImageAlt} fill sizes="(min-width: 768px) 35vw, 90vw" className="object-cover" />
+            </div>
+            <ul className="absolute inset-x-4 bottom-0 space-y-2.5 rounded-3xl bg-brand p-5 text-white shadow-[0_24px_48px_-20px_rgb(15_42_31/0.7)] glow-dark sm:inset-x-6 sm:p-6 max-md:mx-auto max-md:max-w-sm">
+              {site.aboutHighlights.map((h) => (
+                <li key={h} className="flex items-start gap-3 text-[15px] font-medium">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 
