@@ -40,12 +40,12 @@ export const site = {
     subtext:
       "We stand with anyone who needs help — families struggling to get by, and the animals on our streets who cannot ask for it.",
     /** Put an image in /public (e.g. /hero.jpg) and set its path here. Leave "" to show the designed graphic. */
-    image: "/images/hero-food-serving.jpg",
-    imageAlt: "Volunteers serving hot food to a line of people",
+    image: "/images/team-feeding-monkeys.jpg",
+    imageAlt: "Pavitraan Foundation team feeding bananas to monkeys by a forest road",
   },
 
-  aboutImage: "/images/about-street-dog.jpg",
-  aboutImageAlt: "A street dog looking up hopefully",
+  aboutImage: "/images/team-feeding-cows.jpg",
+  aboutImageAlt: "Pavitraan Foundation team feeding cows along a forest path",
 
   aboutHighlights: [
     "Based in Chauri Chaura, Gorakhpur",

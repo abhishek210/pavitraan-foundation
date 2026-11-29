@@ -85,7 +85,7 @@ export default async function Home() {
           </div>
           <div className="relative self-start pb-16 sm:pb-20">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-30px_rgb(31_77_58/0.5)] max-md:mx-auto max-md:max-w-sm">
-              <Image src={site.aboutImage} alt={site.aboutImageAlt} fill sizes="(min-width: 768px) 35vw, 90vw" className="object-cover" />
+              <Image src={site.aboutImage} alt={site.aboutImageAlt} fill sizes="(min-width: 768px) 35vw, 90vw" className="object-cover object-[center_78%]" />
             </div>
             <ul className="absolute inset-x-4 bottom-0 space-y-2.5 rounded-3xl bg-brand p-5 text-white shadow-[0_24px_48px_-20px_rgb(15_42_31/0.7)] glow-dark sm:inset-x-6 sm:p-6 max-md:mx-auto max-md:max-w-sm">
               {site.aboutHighlights.map((h) => (
