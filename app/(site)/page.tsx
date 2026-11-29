@@ -1,7 +1,9 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, HandHeart, Heart, Newspaper, Quote, Users } from "lucide-react";
 import Hero from "@/components/Hero";
+import OrgSchema from "@/components/OrgSchema";
 import WorkCards from "@/components/Work";
 import { CampaignCard, Container, EventRow, H2, MemberCard, MoreLink, NewsCard, Section } from "@/components/site";
 import { site } from "@/data/site";
@@ -10,6 +12,8 @@ import {
   getUpcomingEvents,
 } from "@/lib/data";
 import { inr, paragraphs } from "@/lib/format";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const quick = [
   { href: "/apply", label: "Volunteer", sub: "Give your time", icon: Users },
@@ -29,6 +33,7 @@ export default async function Home() {
 
   return (
     <>
+      <OrgSchema st={st} leaders={leaders} />
       <Hero />
 
       {/* Quick actions */}

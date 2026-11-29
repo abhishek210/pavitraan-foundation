@@ -20,7 +20,10 @@ export const metadata: Metadata = {
     "donate NGO Uttar Pradesh",
     "help people in need",
   ],
-  alternates: { canonical: "/" },
+  applicationName: site.name,
+  robots: { index: true, follow: true },
+  // Google Search Console ownership check — set GOOGLE_SITE_VERIFICATION in Vercel
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   openGraph: {
     type: "website",
     locale: "en_IN",
