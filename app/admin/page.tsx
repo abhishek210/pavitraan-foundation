@@ -11,7 +11,7 @@ import { inr } from "@/lib/format";
 export default async function Overview() {
   const me = await requireRole(["admin", "coordinator"]);
   const isAdmin = me.role === "admin";
-  const [st, don, members, apps, msgs, events, docs, myMember] = await Promise.all([
+  const [st, don, members, apps, msgs, events, docs, myMember, leaderPhotos] = await Promise.all([
     getSettings(),
     db().from("donations").select("amount, status"),
     db().from("members").select("id", { count: "exact", head: true }).eq("status", "active"),
@@ -20,6 +20,7 @@ export default async function Overview() {
     db().from("events").select("id", { count: "exact", head: true }).eq("status", "upcoming").gte("starts_at", new Date().toISOString()),
     db().from("documents").select("id", { count: "exact", head: true }),
     db().from("members").select("code").eq("user_id", me.id).maybeSingle(),
+    db().from("members").select("id", { count: "exact", head: true }).eq("team", "leadership").not("photo_url", "is", null),
   ]);
   const paid = (don.data ?? []).filter((d) => d.status === "paid");
   const refunded = (don.data ?? []).length - paid.length;
@@ -30,7 +31,8 @@ export default async function Overview() {
     { done: !!st.pan && !!st.urn_80g, label: "PAN and 80G registration on receipts", href: "/admin/settings" },
     { done: !!st.reg_12a, label: "12A number", href: "/admin/settings" },
     { done: !!st.darpan, label: "NGO DARPAN ID", href: "/admin/settings" },
-    { done: (members.count ?? 0) >= 3, label: "Founders added as members (with photos)", href: "/admin/members" },
+    { done: (members.count ?? 0) >= 3, label: "Founders added as members", href: "/admin/members" },
+    { done: (leaderPhotos.count ?? 0) >= 3, label: "Founder photos uploaded", href: "/admin/members" },
     { done: (docs.count ?? 0) > 0, label: "Registration certificate published in Documents", href: "/admin/documents" },
     { done: !!(st.facebook || st.instagram || st.youtube || st.x), label: "Social media links", href: "/admin/settings" },
   ];

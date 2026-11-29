@@ -41,7 +41,7 @@ export default async function DonationsPage({ searchParams }: { searchParams: Pr
       {!isAdmin && <ReadOnlyNote />}
 
       <form className="mb-4 flex gap-2">
-        <input name="q" defaultValue={q} placeholder="Search name, receipt, email, phone, UPI ref…" aria-label="Search donations" className="w-full max-w-md rounded-full border border-brand/20 bg-white px-4 py-2 text-sm" />
+        <input name="q" defaultValue={q} placeholder="Search name, receipt, email, phone, UPI ref…" aria-label="Search donations" className="w-full max-w-md rounded-full border border-brand/20 bg-white px-4 py-2.5 text-base sm:py-2 sm:text-sm" />
         <button className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white">Search</button>
       </form>
 

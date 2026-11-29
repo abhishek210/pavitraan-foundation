@@ -8,7 +8,7 @@ import type { FormState } from "@/lib/forms";
 type Action = (state: FormState, fd: FormData) => Promise<FormState>;
 
 export const inputCls =
-  "mt-1.5 w-full rounded-xl border border-brand/20 bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-cream";
+  "mt-1.5 w-full rounded-xl border border-brand/20 bg-white px-3.5 py-3 text-base text-ink sm:py-2.5 sm:text-[15px] placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-cream";
 
 export function Status({ state }: { state: FormState }) {
   if (!state?.message && !state?.error) return null;

@@ -22,7 +22,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
     <>
       <PageTitle>Members</PageTitle>
       {!isAdmin && <ReadOnlyNote />}
-      <Table head={["Member", "Code", "Role", "Status", "Papers"]} empty={list.length === 0}>
+      <Table head={["Member", "Code", "Role", "Status", ""]} empty={list.length === 0}>
         {list.map((m) => (
           <tr key={m.id}>
             <Td>
