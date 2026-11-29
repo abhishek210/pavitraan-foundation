@@ -40,8 +40,15 @@ export const site = {
     subtext:
       "We stand with anyone who needs help — families struggling to get by, and the animals on our streets who cannot ask for it.",
     /** Put an image in /public (e.g. /hero.jpg) and set its path here. Leave "" to show the designed graphic. */
+    /** Muted looping video shown instead of the image (leave "" to use the image) */
+    video: "/videos/hero.mp4",
+    videoPoster: "/videos/hero-poster.jpg",
+    /** Wide (landscape) cut of the same video for desktop backgrounds */
+    videoWide: "/videos/hero-wide.mp4",
+    videoWidePoster: "/videos/hero-wide-poster.jpg",
     image: "/images/team-feeding-monkeys.jpg",
     imageAlt: "Pavitraan Foundation team feeding bananas to monkeys by a forest road",
+    videoLabel: "Video: the Pavitraan Foundation team feeding bananas to monkeys by a forest road",
   },
 
   aboutImage: "/images/team-feeding-cows.jpg",

@@ -7,10 +7,10 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, LogIn, Menu, X } from "lucide-react";
 import { site } from "@/data/site";
 
-function Logo({ orgName }: { orgName: string }) {
+function Logo({ orgName, light }: { orgName: string; light: boolean }) {
   const [first, ...rest] = orgName.split(" ");
   return (
-    <Link href="/" className="flex min-w-0 items-center gap-2.5 text-brand" aria-label={`${orgName} — home`}>
+    <Link href="/" className={`flex min-w-0 items-center gap-2.5 transition-colors duration-300 ${light ? "text-white" : "text-brand"}`} aria-label={`${orgName} — home`}>
       <Image
         src="/logo.png"
         alt=""
@@ -22,7 +22,7 @@ function Logo({ orgName }: { orgName: string }) {
       <span className="flex min-w-0 flex-col leading-none">
         <span className="truncate text-[17px] font-extrabold tracking-tight">{first}</span>
         {rest.length > 0 && (
-          <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-accent-dark">{rest.join(" ")}</span>
+          <span className={`mt-1 text-[10px] font-bold uppercase tracking-[0.22em] ${light ? "text-accent" : "text-accent-dark"}`}>{rest.join(" ")}</span>
         )}
       </span>
     </Link>
@@ -54,6 +54,8 @@ export default function Navbar({ orgName, signedInHref }: { orgName: string; sig
     };
   }, [open]);
 
+  // Home page: see-through header over the hero video until the visitor scrolls
+  const clear = pathname === "/" && !scrolled && !open;
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const account = signedInHref ? { href: signedInHref, label: "My workspace" } : { href: "/login", label: "Login" };
 
@@ -61,13 +63,15 @@ export default function Navbar({ orgName, signedInHref }: { orgName: string; sig
     <>
     <header
       className={`sticky top-0 z-50 transition-[background,box-shadow,border-color] duration-300 ${
-        scrolled || open
-          ? "border-b border-brand/10 bg-cream/85 shadow-[0_8px_24px_-18px_rgb(31_77_58/0.35)] backdrop-blur-xl"
-          : "border-b border-transparent bg-cream"
+        clear
+          ? "border-b border-white/10 bg-transparent"
+          : scrolled || open
+            ? "border-b border-brand/10 bg-cream/95 shadow-[0_8px_24px_-18px_rgb(31_77_58/0.35)] backdrop-blur-xl"
+            : "border-b border-transparent bg-cream"
       }`}
     >
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8 lg:h-[4.5rem]">
-        <Logo orgName={orgName} />
+        <Logo orgName={orgName} light={clear} />
 
         <div className="hidden items-center gap-0.5 lg:flex">
           {site.nav.map((l) => (
@@ -75,8 +79,8 @@ export default function Navbar({ orgName, signedInHref }: { orgName: string; sig
               key={l.href}
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              className={`relative rounded-full px-3 py-2 text-[14.5px] font-medium transition-colors hover:text-brand ${
-                isActive(l.href) ? "text-brand" : "text-ink/70"
+              className={`relative rounded-full px-3 py-2 text-[14.5px] font-medium transition-colors ${
+                clear ? "text-white/85 hover:text-white" : isActive(l.href) ? "text-brand" : "text-ink/70 hover:text-brand"
               }`}
             >
               {l.label}
@@ -86,7 +90,10 @@ export default function Navbar({ orgName, signedInHref }: { orgName: string; sig
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href={account.href} className="rounded-full px-3.5 py-2 text-[14.5px] font-semibold text-brand hover:bg-brand-light">
+          <Link
+            href={account.href}
+            className={`rounded-full px-3.5 py-2 text-[14.5px] font-semibold transition-colors ${clear ? "text-white hover:bg-white/15" : "text-brand hover:bg-brand-light"}`}
+          >
             {account.label}
           </Link>
           <Link
@@ -103,7 +110,7 @@ export default function Navbar({ orgName, signedInHref }: { orgName: string; sig
           </Link>
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full text-brand transition hover:bg-brand-light"
+            className={`grid h-10 w-10 place-items-center rounded-full transition ${clear ? "text-white hover:bg-white/15" : "text-brand hover:bg-brand-light"}`}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"

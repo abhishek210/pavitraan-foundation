@@ -32,7 +32,7 @@ export default async function Home() {
       <Hero />
 
       {/* Quick actions */}
-      <Container className="relative z-10 -mt-4 sm:-mt-8">
+      <Container className="relative z-10 -mt-12 sm:-mt-14">
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {quick.map(({ href, label, sub, icon: Icon }) => (
             <li key={href}>

@@ -44,3 +44,9 @@ next-env.d.ts
 *.mp4
 *.pdf
 !.env.example
+
+# raw phone videos
+*.MOV
+*.mov
+# but keep the web video for the site
+!public/videos/*.mp4
