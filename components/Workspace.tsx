@@ -1,10 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  BookOpen, CalendarDays, ExternalLink, FileText, HandCoins, HeartHandshake, Image as ImageIcon, Inbox, LayoutDashboard,
+  BookOpen, CalendarDays, ExternalLink, FileText, HandCoins, Image as ImageIcon, Inbox, LayoutDashboard,
   LogOut, Megaphone, Menu, Newspaper, Settings, UserCheck, UserCog, Users, X, type LucideIcon,
 } from "lucide-react";
 import { initials } from "@/lib/format";
@@ -53,9 +54,7 @@ export function Workspace({
 
   const brand = (
     <div className="flex items-center gap-2.5 px-3">
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-accent">
-        <HeartHandshake className="h-5 w-5" aria-hidden />
-      </span>
+      <Image src="/logo.png" alt="" width={44} height={44} className="h-11 w-11 rounded-full ring-2 ring-white/15" />
       <span className="leading-none">
         <span className="block text-[15px] font-extrabold text-white">Pavitraan</span>
         <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.18em] text-accent">{title}</span>

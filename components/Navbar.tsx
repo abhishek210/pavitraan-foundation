@@ -1,18 +1,24 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, HeartHandshake, LogIn, Menu, X } from "lucide-react";
+import { ArrowUpRight, LogIn, Menu, X } from "lucide-react";
 import { site } from "@/data/site";
 
 function Logo({ orgName }: { orgName: string }) {
   const [first, ...rest] = orgName.split(" ");
   return (
     <Link href="/" className="flex min-w-0 items-center gap-2.5 text-brand" aria-label={`${orgName} — home`}>
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-brand text-accent shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_6px_16px_-8px_rgb(31_77_58/0.6)]">
-        <HeartHandshake className="h-5 w-5" aria-hidden />
-      </span>
+      <Image
+        src="/logo.png"
+        alt=""
+        width={48}
+        height={48}
+        priority
+        className="h-11 w-11 shrink-0 rounded-full shadow-[0_6px_16px_-8px_rgb(31_77_58/0.6)] lg:h-12 lg:w-12"
+      />
       <span className="flex min-w-0 flex-col leading-none">
         <span className="truncate text-[17px] font-extrabold tracking-tight">{first}</span>
         {rest.length > 0 && (

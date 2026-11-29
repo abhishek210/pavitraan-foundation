@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Img from "./Img";
-import { HeartHandshake } from "lucide-react";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { site } from "@/data/site";
 import type { Settings } from "@/lib/types";
@@ -51,10 +51,8 @@ export default function Footer({ st }: { st: Settings }) {
     <footer className="relative overflow-hidden bg-brand-deep text-white/80 glow-dark">
       <div className="relative mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 pb-10 pt-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div className="col-span-2 md:col-span-1">
-          <Link href="/" className="flex items-center gap-2 text-lg font-bold text-white">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-accent">
-              <HeartHandshake className="h-5 w-5" aria-hidden />
-            </span>
+          <Link href="/" className="flex items-center gap-3 text-lg font-bold text-white">
+            <Image src="/logo.png" alt="" width={64} height={64} className="h-16 w-16 rounded-full ring-2 ring-white/15" />
             {st.org_name}
           </Link>
           <p className="mt-3 text-white/70">{st.tagline}</p>

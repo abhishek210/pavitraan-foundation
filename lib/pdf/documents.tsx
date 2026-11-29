@@ -1,9 +1,24 @@
 import "server-only";
 import { Document, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import QRCode from "qrcode";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { site } from "@/data/site";
 import { amountInWords, fmtDate, initials } from "@/lib/format";
 import type { Donation, Member, Settings } from "@/lib/types";
+
+/* Logo is bundled with the PDF routes via outputFileTracingIncludes in next.config.ts */
+let logoBuf: Buffer | null = null;
+function logo() {
+  if (!logoBuf) {
+    try {
+      logoBuf = readFileSync(join(process.cwd(), "public", "logo-256.png"));
+    } catch {
+      return null;
+    }
+  }
+  return { data: logoBuf, format: "png" as const };
+}
 
 /* Built-in Helvetica has no ₹ glyph, so PDFs print "Rs." */
 const rs = (n: number) => "Rs. " + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
@@ -30,13 +45,18 @@ const s = StyleSheet.create({
 });
 
 function Header({ st }: { st: Settings }) {
+  const l = logo();
   return (
-    <View style={s.band}>
-      <Text style={s.org}>{st.org_name}</Text>
-      <Text style={s.bandSmall}>{st.address}</Text>
-      <Text style={s.bandSmall}>
-        {[st.phone, st.email, st.pan && `PAN: ${st.pan}`].filter(Boolean).join("   |   ")}
-      </Text>
+    <View style={[s.band, { flexDirection: "row", alignItems: "center" }]}>
+      {/* eslint-disable-next-line jsx-a11y/alt-text */}
+      {l && <Image src={l} style={{ width: 54, height: 54, marginRight: 14, borderRadius: 27 }} />}
+      <View style={{ flex: 1 }}>
+        <Text style={s.org}>{st.org_name}</Text>
+        <Text style={s.bandSmall}>{st.address}</Text>
+        <Text style={s.bandSmall}>
+          {[st.phone, st.email, st.pan && `PAN: ${st.pan}`].filter(Boolean).join("   |   ")}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -131,14 +151,15 @@ export async function idCardPdf(st: Settings, m: Member) {
       <Page size={[340, 214]} style={{ flexDirection: "row", fontFamily: "Helvetica", color: INK }}>
         <View style={{ width: 110, backgroundColor: GREEN, padding: 12, alignItems: "center", justifyContent: "space-between" }}>
           <View style={{ alignItems: "center" }}>
-            <Text style={{ color: GOLD, fontSize: 7, fontFamily: "Helvetica-Bold", letterSpacing: 1 }}>PAVITRAAN</Text>
-            <Text style={{ color: "white", fontSize: 12, fontFamily: "Helvetica-Bold", marginTop: 2 }}>{label}</Text>
+            {/* eslint-disable-next-line jsx-a11y/alt-text */}
+            {logo() && <Image src={logo()!} style={{ width: 34, height: 34, borderRadius: 17, marginBottom: 4 }} />}
+            <Text style={{ color: "white", fontSize: 11, fontFamily: "Helvetica-Bold" }}>{label}</Text>
           </View>
           {m.photo_url ? (
             // eslint-disable-next-line jsx-a11y/alt-text
-            <Image src={m.photo_url} style={{ width: 62, height: 62, borderRadius: 31, objectFit: "cover" }} />
+            <Image src={m.photo_url} style={{ width: 58, height: 58, borderRadius: 29, objectFit: "cover" }} />
           ) : (
-            <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: GOLD, alignItems: "center", justifyContent: "center" }}>
+            <View style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: GOLD, alignItems: "center", justifyContent: "center" }}>
               <Text style={{ fontSize: 20, fontFamily: "Helvetica-Bold", color: GREEN }}>{initials(m.name)}</Text>
             </View>
           )}
@@ -184,14 +205,16 @@ export async function certificatePdf(st: Settings, m: Member) {
     <Document title={`Certificate ${m.code}`} author={st.org_name}>
       <Page size="A4" orientation="landscape" style={{ padding: 28, fontFamily: "Helvetica", color: INK }}>
         <View style={{ flex: 1, borderWidth: 3, borderColor: GREEN, padding: 6 }}>
-          <View style={{ flex: 1, borderWidth: 1, borderColor: GOLD, padding: 44, alignItems: "center" }}>
+          <View style={{ flex: 1, borderWidth: 1, borderColor: GOLD, padding: 36, alignItems: "center" }}>
+            {/* eslint-disable-next-line jsx-a11y/alt-text */}
+            {logo() && <Image src={logo()!} style={{ width: 72, height: 72, borderRadius: 36, marginBottom: 10 }} />}
             <Text style={{ fontSize: 11, color: "#B7791F", fontFamily: "Helvetica-Bold", letterSpacing: 3 }}>
               {st.org_name.toUpperCase()}
             </Text>
-            <Text style={{ fontSize: 34, color: GREEN, fontFamily: "Helvetica-Bold", marginTop: 18 }}>
+            <Text style={{ fontSize: 34, color: GREEN, fontFamily: "Helvetica-Bold", marginTop: 12 }}>
               Membership Certificate
             </Text>
-            <Text style={{ fontSize: 12, color: MUTED, marginTop: 26 }}>This certifies that</Text>
+            <Text style={{ fontSize: 12, color: MUTED, marginTop: 18 }}>This certifies that</Text>
             <Text style={{ fontSize: 28, fontFamily: "Helvetica-Bold", marginTop: 10 }}>{m.name}</Text>
             <View style={{ width: 260, borderBottomWidth: 1, borderBottomColor: GOLD, marginTop: 6 }} />
             <Text style={{ fontSize: 12.5, marginTop: 18, textAlign: "center", maxWidth: 520, lineHeight: 1.6 }}>
