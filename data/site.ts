@@ -16,7 +16,7 @@ export const site = {
   state: "Uttar Pradesh",
 
   /** Your live domain (used for SEO, share previews and QR codes on ID cards) */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://pavitraan-foundation.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://pavitraanfoundation.org",
 
   seo: {
     title: "Pavitraan Foundation | Helping People & Animals in Gorakhpur",
